@@ -1,4 +1,4 @@
-const C='dartshot-f0240c066e';const F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
+const C='dartshot-55cf9d6f6e';const F=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-180.png'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))))});
 // Nur eigene alte Fassungen löschen: unter derselben Adresse liegen auch andere Apps (z. B. die Mannschaftskasse)
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('dartshot-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
